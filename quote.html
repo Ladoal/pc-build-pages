@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임·3D용 본체 견적</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#111,#f2f2f2);--soft:light-dark(#ececec,#262626);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Archivo","Noto Sans KR",sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,32px);border-top:6px solid var(--line);padding-top:14px;margin-bottom:20px}
+p{max-width:68ch}
+.top{border-top:12px solid var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:24px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.total{font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(56px,10vw,112px);line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.total small{font-size:.35em;margin-left:6px}
+.meta{color:var(--mute);font-size:14px;margin-top:10px}
+.delta{color:var(--red);font-weight:600;min-height:1.5em;margin-top:6px}
+.bars{margin-top:22px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.bar .t{height:18px;background:var(--soft)}
+.bar .f{height:100%}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--line);padding:14px 16px;cursor:pointer;min-height:44px}
+.opt input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--red);flex:none}
+.opt b{display:block}
+.opt span{color:var(--mute);font-size:14px}
+.opt .amt{margin-left:auto;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.opt:has(input:checked){border-color:var(--red)}
+.opt:focus-within{outline:3px solid var(--red);outline-offset:2px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--line)}
+td.p{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+th.p{text-align:right}
+tfoot td{border-top:2px solid var(--line);border-bottom:0;font-weight:800;font-size:18px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.note{color:var(--mute);font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+ul{padding-left:1.1em;margin:0}li{margin:6px 0}
+.model{min-height:520px;height:70vh}
+.model a{color:var(--red)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--soft)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td.p{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:5.5em minmax(0,1fr) 5.8em}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>게임·3D용 본체, 가장 싸게 맞춘 견적</h1>
+  <p class="note" style="margin-top:10px">게임, Blender 3D, Roblox Studio, 코딩, 여러 앱을 함께 돌리는 용도예요. 부품은 모두 새 제품이에요.</p>
+  <div class="hero">
+    <div>
+      <div class="total" id="total" aria-live="polite">1,479,180<small>원</small></div>
+      <div class="delta" id="delta"></div>
+      <div class="meta">2026년 12월 28일 저녁, 다나와 최저가 기준이에요. 배송비(대개 0~3,000원)와 윈도우는 빠져 있어요.</div>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div>
+      <p style="margin-top:0;font-weight:600">선택지를 켜면 합계가 바로 바뀌어요</p>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" id="opt_ram"><div><b>램 한 개로 시작</b><span>16GB 한 개만 사고 나중에 하나 더 꽂아요. Blender와 Studio를 같이 켜면 빠듯해요.</span></div><div class="amt">−132,050원</div></label>
+        <label class="opt"><input type="checkbox" id="opt_gpu"><div><b>그래픽카드를 RTX 5060 Ti 8GB로</b><span>같은 GIGABYTE WINDFORCE MAX OC 제품이고 한 단계 빨라요.</span></div><div class="amt">+85,130원</div></label>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="parts"><div class="wrap">
+  <h2>부품 목록</h2>
+  <table class="stack">
+    <thead><tr><th>부품</th><th>제품</th><th>메모</th><th class="p">가격</th></tr></thead>
+    <tbody id="rows"></tbody>
+    <tfoot><tr><td colspan="3">합계</td><td class="p" id="sum">1,479,180원</td></tr></tfoot>
+  </table>
+  <p class="note">제품명 그대로 가격비교 사이트에서 찾으면 같은 상품이 나와요. 가격은 매일 바뀌니 사기 전에 다시 확인하세요.</p>
+</div></section>
+
+<section class="band" id="model"><div class="wrap">
+  <h2>3D로 보는 조립 모습</h2>
+  <p class="note">왼쪽 옆판을 빼고 그렸어요. 부품 색은 위 목록의 점 색과 같아요. 끌어서 돌려 볼 수 있어요.</p>
+  <div class="model" id="cad"><iframe src="model.html?embed" title="게임·3D용 최저가 본체 3D 모델" loading="lazy" style="width:100%;height:100%;border:2px solid var(--line)"></iframe></div>
+  <p class="note"><a href="model.html" style="color:var(--red)">3D 모델 크게 보기</a></p>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div>
+    <h2>이렇게 고른 이유</h2>
+    <ul>
+      <li><b>DDR4 플랫폼:</b> 램값이 크게 올라 DDR5 16GB는 약 33만 원, DDR4 16GB는 약 13만 원이에요. 그래서 AM4와 DDR4가 가장 싸요.</li>
+      <li><b>RTX 5060:</b> RTX 5050은 약 7만 원 싸지만 느리고, RX 9060 XT는 Blender 렌더링에서 불리해요.</li>
+      <li><b>라이젠5 5600:</b> 6코어 12스레드로 코딩과 여러 앱에 충분하고, 그래픽카드를 PCIe 4.0으로 쓸 수 있어요.</li>
+      <li><b>1TB NVMe:</b> 지금은 2TB 하드디스크(약 23.9만 원)가 1TB NVMe보다 비싸요. 메인보드에 빈 M.2 자리가 하나 더 있어요.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>사기 전에 확인할 점</h2>
+    <ul>
+      <li>그래픽카드 최저가는 작은 쇼핑몰 가격이에요. 큰 오픈마켓은 약 69.6만 원이었어요.</li>
+      <li>메인보드에 무선랜이 없어요. 유선 랜선이나 무선랜 동글이 필요해요.</li>
+      <li>SSD는 QLC 방식이라 큰 파일을 오래 복사하면 느려질 수 있어요.</li>
+      <li>크기와 전력은 맞아요. 그래픽카드 199mm, 케이스 한도 410mm. 권장 파워 550W, 이 구성은 600W예요.</li>
+      <li>나중에 램 64GB까지, SSD 한 개 더, 그래픽카드 교체로 올릴 수 있어요.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">가격은 2026-12-28 다나와에서 확인한 값이에요. 같은 제품이라도 판매처와 날짜에 따라 달라져요.</div></footer>
+
+<script type="module">
+{
+  const parts = [
+    {k:"CPU", c:"#d97757", n:"AMD 라이젠5 5600 (멀티팩 정품)", m:"기본 쿨러 포함", p:146490},
+    {k:"메인보드", c:"#2e6b4f", n:"ASRock B550M Phantom Gaming 4 대원씨티에스", m:"M-ATX, M.2 2개, 램 슬롯 4개", p:103940},
+    {k:"램", c:"#4f7fd9", n:"컴이지 킹덤 DDR4-3200 CL22 16GB", m:"2개, 합 32GB", p:264100, alt:132050, altN:"1개, 16GB"},
+    {k:"그래픽카드", c:"#8a63d2", n:"GIGABYTE 지포스 RTX 5060 WINDFORCE MAX OC D7 8GB 제이씨현", m:"길이 199mm", p:668050, alt:753180, altN:"GIGABYTE 지포스 RTX 5060 Ti WINDFORCE MAX OC D7 8GB 제이씨현"},
+    {k:"SSD", c:"#e0b43a", n:"마이크론 Crucial E100 M.2 NVMe 1TB 아스크텍", m:"PCIe 4.0", p:199000},
+    {k:"파워", c:"#c94f4f", n:"잘만 MegaMax II 600W 80PLUS브론즈 ATX3.1", m:"무상 7년", p:55350},
+    {k:"케이스", c:"#5a5e66", n:"3RSYS L230 Quiet (블랙)", m:"미니타워, 팬 3개 포함", p:42250}
+  ];
+  const base = parts.reduce((s,x)=>s+x.p,0);
+  const won = n => n.toLocaleString("ko-KR") + "원";
+  const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const ram = document.getElementById("opt_ram"), gpu = document.getElementById("opt_gpu");
+  function draw(){
+    const list = parts.map(x=>{
+      let p=x.p,n=x.n,m=x.m;
+      if(x.k==="램"&&ram.checked){p=x.alt;m=x.altN}
+      if(x.k==="그래픽카드"&&gpu.checked){p=x.alt;n=x.altN}
+      return {...x,p,n,m};
+    });
+    const sum = list.reduce((s,x)=>s+x.p,0), max = Math.max(...list.map(x=>x.p));
+    document.getElementById("total").innerHTML = esc(sum.toLocaleString("ko-KR")) + "<small>원</small>";
+    document.getElementById("sum").textContent = won(sum);
+    const d = sum - base;
+    document.getElementById("delta").textContent = d ? (d>0?"기본 구성보다 +":"기본 구성보다 −") + won(Math.abs(d)) : "";
+    document.getElementById("rows").innerHTML = list.map(x=>`<tr><td><span class="dot" style="background:${x.c}"></span>${esc(x.k)}</td><td>${esc(x.n)}</td><td class="note">${esc(x.m)}</td><td class="p">${esc(won(x.p))}</td></tr>`).join("");
+    document.getElementById("bars").innerHTML = [...list].sort((a,b)=>b.p-a.p).map(x=>`<div class="bar"><span>${esc(x.k)}</span><div class="t"><div class="f" style="width:${(x.p/max*100).toFixed(1)}%;background:${x.c}"></div></div><span class="v">${esc(won(x.p))}</span></div>`).join("");
+  }
+  ram.addEventListener("change", draw); gpu.addEventListener("change", draw);
+  draw();
+}
+</script>
+</body>
+</html>
