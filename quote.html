@@ -54,6 +54,7 @@ ul{padding-left:1.1em;margin:0}li{margin:6px 0}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--soft)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--soft)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td.p{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:5.5em minmax(0,1fr) 5.8em}}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px;list-style:none;padding:0;margin:0}.why li{margin:0;padding:12px 0;border-top:1px solid var(--soft)}.why b{display:block;margin-bottom:2px}.why .use{color:var(--mute);font-size:14px}@media(max-width:820px){.why{grid-template-columns:minmax(0,1fr)}}
+.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin:0}.status div{border-top:1px solid var(--soft);padding-top:12px}.status dt{font-weight:800;margin-bottom:4px}.status dd{margin:0}@media(max-width:820px){.status{grid-template-columns:minmax(0,1fr)}}.cmp td.y{color:var(--red);font-weight:800}.verdict{font-size:20px;font-weight:800;margin:0 0 14px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -77,6 +78,16 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--soft)}
   </div>
 </div></header>
 
+<section class="band" id="status"><div class="wrap">
+  <h2>지금 상태와 쓸 곳</h2>
+  <dl class="status">
+    <div><dt>지금 상태</dt><dd>견적은 1,479,180원으로 확정했고, 아직 산 부품은 없어요.</dd></div>
+    <div><dt>쓸 곳</dt><dd>Roblox Studio, 코딩, 여러 앱 동시에 쓰기, 게임, Blender 3D 작업, 파일 저장.</dd></div>
+    <div><dt>놓을 자리</dt><dd>책상 위 모니터 오른쪽에 본체를 두고, 모니터는 그래픽카드의 HDMI에 연결해요. 쓰던 노트북은 보조 컴퓨터로 계속 써요.</dd></div>
+    <div><dt>따로 준비할 것</dt><dd>윈도우와 무선랜(와이파이)은 견적에 없어요. 유선 랜선을 쓰거나 무선랜 동글을 따로 사야 해요.</dd></div>
+  </dl>
+</div></section>
+
 <section class="band" id="parts"><div class="wrap">
   <h2>부품 목록</h2>
   <table class="stack">
@@ -97,6 +108,33 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--soft)}
     <li><b><span class="dot" style="background:#e0b43a"></span>SSD · Crucial E100 NVMe 1TB</b><span class="use">윈도우, 프로그램, 프로젝트 파일을 저장해요.</span><br>NVMe라 부팅과 프로젝트 불러오기가 빨라요. 지금은 1TB가 가격 대비 알맞고, 모자라면 빈 M.2 자리에 하나 더 꽂으면 돼요.</li>
     <li><b><span class="dot" style="background:#c94f4f"></span>파워 · 잘만 MegaMax II 600W 브론즈</b><span class="use">모든 부품에 전기를 공급해요.</span><br>권장 550W보다 여유가 있고, 80PLUS 브론즈와 7년 보증이에요. 파워가 고장 나면 다른 부품까지 망가질 수 있어 무명 최저가 제품은 피했어요.</li>
     <li><b><span class="dot" style="background:#5a5e66"></span>케이스 · 3RSYS L230 Quiet</b><span class="use">부품을 담고 열을 밖으로 빼요.</span><br>팬 3개가 들어 있어 팬을 따로 안 사도 되고, 그래픽카드가 410mm까지 들어가 나중에 바꿔도 문제없어요.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="compare"><div class="wrap">
+  <h2>제안받은 쿠팡 완제품과 비교</h2>
+  <p class="verdict">두 제품 모두 사지 않는 걸 추천해요.</p>
+  <p class="note" style="margin-top:0">같은 판매자의 조립 PC 상품에서 두 가지 옵션을 비교했어요. 쿠팡 가격은 2026년 12월 29일 오후에 확인한 값이라 바뀔 수 있어요.</p>
+  <table class="stack cmp">
+    <thead><tr><th></th><th>이 견적</th><th>쿠팡 게이밍36</th><th>쿠팡 게이밍48</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td class="y">1,479,180원<br><span class="note">5060 Ti로 바꾸면 1,564,310원</span></td><td>1,875,360원</td><td>1,819,130원</td></tr>
+      <tr><td>CPU</td><td>라이젠5 5600</td><td>라이젠7 5700</td><td>라이젠5 5600</td></tr>
+      <tr><td>그래픽카드</td><td>RTX 5060 8GB (GIGABYTE)</td><td>RTX 5060 8GB (제조사 표기 없음)</td><td>RTX 5060 Ti 8GB (제조사 표기 없음)</td></tr>
+      <tr><td>메인보드</td><td class="y">B550 (PCIe 4.0)</td><td>A520 (PCIe 3.0)</td><td>A520 (PCIe 3.0)</td></tr>
+      <tr><td>램</td><td>32GB (16GB 2개)</td><td>32GB (구성 표기가 엇갈림)</td><td>32GB (구성 표기가 엇갈림)</td></tr>
+      <tr><td>SSD</td><td>NVMe 1TB</td><td>NVMe 1TB</td><td>NVMe 2TB</td></tr>
+      <tr><td>파워</td><td>잘만 600W 80PLUS 브론즈</td><td>마이크로닉스 600W</td><td>마이크로닉스 600W</td></tr>
+      <tr><td>윈도우</td><td>없음</td><td>없음 (Whale OS)</td><td>없음 (Whale OS)</td></tr>
+      <tr><td>조립</td><td>직접 조립하거나 매장에 맡겨야 해요</td><td>조립·테스트 후 배송</td><td>조립·테스트 후 배송</td></tr>
+    </tbody>
+  </table>
+  <ul style="margin-top:18px">
+    <li><b>더 비싸요:</b> 게이밍36은 이 견적보다 396,180원, 게이밍48은 5060 Ti로 바꾼 이 견적보다 254,820원 비싸요. 게이밍48의 차이는 대부분 SSD 1TB 추가분이에요.</li>
+    <li><b>보드가 아쉬워요:</b> A520 보드는 PCIe 3.0이라, 8레인만 쓰는 RTX 5060·5060 Ti가 속도 손해를 볼 수 있어요.</li>
+    <li><b>표기가 불분명해요:</b> 상세 이미지에 램이 "32GB 1개"와 "16GB 2개"로 함께 적혀 있어요. 32GB 한 개면 느린 싱글채널이에요. 그래픽카드와 SSD 제조사도 적혀 있지 않아요.</li>
+    <li><b>할인 표시:</b> "4,000,000원에서 54% 할인" 같은 표시는 실제보다 할인이 커 보이게 한 표기로 보여요.</li>
+    <li><b>완제품의 장점:</b> 조립과 테스트가 끝난 채로 빨리 받을 수 있어요. 직접 조립이 부담되면 이 견적의 부품을 사서 매장 조립을 맡기는 방법도 있어요.</li>
   </ul>
 </div></section>
 
