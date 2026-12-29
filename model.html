@@ -91,7 +91,7 @@ try {
   msg.remove();
   renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
 } catch (err) {
-  msg.textContent = "3D 모델을 불러오지 못했어요. 브라우저가 WebGL을 지원하는지 확인해 주세요.";
+  msg.textContent = "3D 모델을 불러오지 못했어요. 브라우저가 WebGL을 지원하는지 확인해 주세요. (" + (err && err.message || err) + ")";
   console.error(err);
 }
 </script>
