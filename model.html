@@ -16,7 +16,8 @@ canvas{display:block;touch-action:none}
 .bar button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:700}
 .hint{position:fixed;left:12px;bottom:10px;color:var(--mute);font-size:13px;pointer-events:none}
 #msg{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute)}
-body.embed .bar h1,body.embed .hint{display:none}
+body.embed .bar h1,body.embed .hint,body.embed [data-c],body.embed .sep{display:none}
+.sep{width:12px}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
@@ -28,8 +29,11 @@ body.embed .bar h1,body.embed .hint{display:none}
   <button data-v="front" aria-pressed="true">책상 전체</button>
   <button data-v="inside" aria-pressed="false">본체 속 (왼쪽)</button>
   <button data-v="back" aria-pressed="false">뒤쪽 연결</button>
+  <span class="sep"></span>
+  <button data-c="base" aria-pressed="false">기본 구성</button>
+  <button data-c="max" aria-pressed="true">최대 구성</button>
 </div>
-<div class="hint">끌어서 돌리고, 휠이나 두 손가락으로 확대해요. 본체 왼쪽 옆판은 빼고 그렸어요.</div>
+<div class="hint">끌어서 돌리고, 휠이나 두 손가락으로 확대해요. 본체 왼쪽 옆판은 빼고 그렸어요. 최대 구성은 램 64GB, SSD 추가, CPU 쿨러, 무선랜카드, USB 공유기, HDMI 케이블을 넣은 모습이에요.</div>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "./vendor/OrbitControls.js";
@@ -47,12 +51,22 @@ try {
   const all = new THREE.Group(), pc = new THREE.Group(), desk = new THREE.Group();
   all.add(pc, desk); scene.add(all);
   const acc = a => { const o = new Array(a.length); let s = [0,0,0]; for (let i = 0; i < a.length; i++) { s[i%3] += a[i]; o[i] = s[i%3]; } return o; };
+  const groups = {};
+  const tagMesh = (m, opt) => { if (opt) (groups[opt] = groups[opt] || []).push(m); };
   for (const e of data) {
     const pos = acc(e.points);
     const idx = []; let s = 0; for (const c of e.corners) { s += c; idx.push(s); }
+    let parts = [[idx, e.opt]];
+    if (e.opt === "ramsplit") {
+      // 램 두 개를 따로 나눠, 16GB를 고르면 하나를 숨겨요
+      const a = [], b = [];
+      for (let i = 0; i < idx.length; i += 3) { const cy = (pos[idx[i]*3+1] + pos[idx[i+1]*3+1] + pos[idx[i+2]*3+1]) / 3 + e.copies[0].matrix[13]; (cy > 2180 ? b : a).push(idx[i], idx[i+1], idx[i+2]); }
+      parts = [[a, null], [b, "ramB"]];
+    }
+    for (const [pidx, opt] of parts) {
     let g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setIndex(idx);
+    g.setIndex(pidx);
     g = g.toNonIndexed(); g.computeVertexNormals();
     for (const cp of e.copies) {
       const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: cp.color, roughness: 0.6, metalness: 0.1, side: THREE.DoubleSide }));
@@ -61,8 +75,25 @@ try {
       m.geometry.computeBoundingBox();
       const b = m.geometry.boundingBox.clone().applyMatrix4(mat);
       (b.min.x >= 5590 ? pc : desk).add(m);
+      tagMesh(m, opt);
+    }
     }
   }
+  let cfg = {ram: "64", extras: ["ssd2", "cooler", "wifi", "kvm", "hdmi"]};
+  function applyCfg() {
+    const ex = cfg.extras || [];
+    const vis = {ram64: cfg.ram === "64", ramB: cfg.ram !== "16", stock: !ex.includes("cooler")};
+    for (const k of ["ssd2", "cooler", "wifi", "kvm", "hdmi"]) vis[k] = ex.includes(k);
+    for (const [k, list] of Object.entries(groups)) for (const m of list) m.visible = vis[k] !== false;
+  }
+  applyCfg();
+  addEventListener("message", ev => { if (ev.data && ev.data.pcbuild) { cfg = ev.data.pcbuild; applyCfg(); } });
+  if (parent !== window) parent.postMessage({pcbuildReady: true}, "*");
+  for (const b of document.querySelectorAll("[data-c]")) b.addEventListener("click", () => {
+    cfg = b.dataset.c === "max" ? {ram: "64", extras: ["ssd2", "cooler", "wifi", "kvm", "hdmi"]} : {ram: "32", extras: []};
+    applyCfg();
+    for (const o of document.querySelectorAll("[data-c]")) o.setAttribute("aria-pressed", o === b);
+  });
   const box = new THREE.Box3().setFromObject(all), c = box.getCenter(new THREE.Vector3());
   all.position.sub(c); all.updateMatrixWorld(true);
   const camera = new THREE.PerspectiveCamera(35, 1, 1, 1e6);
@@ -85,9 +116,9 @@ try {
   let cur = "front";
   function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   addEventListener("resize", resize); resize(); views.front();
-  for (const b of document.querySelectorAll(".bar button")) b.addEventListener("click", () => {
+  for (const b of document.querySelectorAll("[data-v]")) b.addEventListener("click", () => {
     cur = b.dataset.v; views[cur]();
-    for (const o of document.querySelectorAll(".bar button")) o.setAttribute("aria-pressed", o === b);
+    for (const o of document.querySelectorAll("[data-v]")) o.setAttribute("aria-pressed", o === b);
   });
   msg.remove();
   renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
